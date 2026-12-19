@@ -1,5 +1,5 @@
-/** Approved portfolio copy and curated evidence. Keep all locales in sync. */
 export type Locale = 'en' | 'es' | 'pt';
+
 export interface EventItem {
   id: string;
   title: string;
@@ -10,50 +10,64 @@ export interface EventItem {
   language?: string;
   photo?: string;
   photoPosition?: string;
-  photoFit?: 'cover' | 'contain';
   alt?: string;
 }
-export interface EventCollection {
-  heading: string;
-  intro: string;
-  description: string;
-  action: string;
-  items: EventItem[];
-}
+
 export interface ContactItem {
-  kind: 'email' | 'x' | 'linkedin' | 'telegram' | 'github';
+  kind: 'email' | 'x' | 'linkedin' | 'telegram' | 'github' | 'instagram';
   label: string;
   href: string;
 }
+
 export interface SiteContent {
   seo: { title: string; description: string; keywords: string[] };
-  nav: { work: string; online: string; offline: string; contact: string };
+  nav: { work: string; reach: string; events: string; contact: string };
   hero: {
     eyebrow: string;
     status: string;
     headline: { lineA: string; preAccent: string; accent: string; postAccent: string };
     sub: string;
     cta: { label: string; href: string };
-    photoCaption: string;
     photoAlt: string;
   };
-  builderSessions: {
-    heading: string;
-    body: string;
-    results: string;
+  guilds: {
+    intro: string;
+    role: string;
+    photoAlt: string;
+    caption: string;
+    workshops: string;
+    attendance: string;
+    participants: string;
+    scope: string;
+    goalLabel: string;
     goal: string;
-    coverageLabel: string;
-    countries: string[];
-    exploreLabel: string;
-    countryDetails: { name: string; links: { title: string; label: string; url: string }[] }[];
-    upcomingLabel: string;
-    upcoming: string;
-    metrics: { value: string; label: string }[];
-    reviewed: string;
   };
-  online: EventCollection;
-  offline: EventCollection;
-  reach: { heading: string; period: string; impressions: string; engagements: string; source: string; growth: string; growthNote: string; explore: string; total: string };
+  reach: {
+    heading: string;
+    period: string;
+    accounts: string;
+    personalX: string;
+    linkedin: string;
+    bnbX: string;
+    impressions: string;
+    engagements: string;
+    interactions: string;
+    net: string;
+    gross: string;
+    chart: string;
+  };
+  events: {
+    heading: string;
+    interview: string;
+    bangkokAlt: string;
+    part: string;
+    inPerson: string;
+    online: string;
+    filter: string;
+    recap: string;
+    conferences: EventItem[];
+    recordings: EventItem[];
+  };
   contact: { heading: string; body: string; primaryCta: { label: string; href: string }; items: ContactItem[] };
   requestForm: { title: string; intro: string; name: string; email: string; company: string; link: string; message: string; hint: string; submit: string; sending: string; success: string; error: string; privacy: string; close: string; done: string };
   footer: { copyright: string };

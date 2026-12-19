@@ -41,7 +41,7 @@ export async function generateMetadata({
 
   // OG / Twitter share previews use the longer headline-based string — that's
   // what looks right in a Slack / X / LinkedIn unfurl.
-  const shareTitle = `Stefano Cintioli — ${content.hero.headline.lineA} ${content.hero.headline.preAccent}${content.hero.headline.accent}${content.hero.headline.postAccent}`;
+  const shareTitle = `Stefano Cintioli · ${content.hero.headline.lineA} ${content.hero.headline.preAccent}${content.hero.headline.accent}${content.hero.headline.postAccent}`.trim();
   const shareDescription = content.hero.sub;
 
   const path = locale === routing.defaultLocale ? '' : `/${locale}`;
@@ -92,10 +92,10 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
-        { url: '/assets/favicon.svg', type: 'image/svg+xml' },
-        { url: '/assets/favicon.png', type: 'image/png', sizes: '32x32' },
+        { url: '/favicon.ico?v=portrait', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+        { url: '/assets/favicon.png?v=portrait', type: 'image/png', sizes: '96x96' },
       ],
-      apple: [{ url: '/assets/apple-touch-icon.png', sizes: '180x180' }],
+      apple: [{ url: '/assets/apple-touch-icon.png?v=portrait', sizes: '180x180' }],
     },
   };
 }
@@ -141,10 +141,7 @@ export default async function LocaleLayout({
     '@id': PERSON_ID,
     name: 'Stefano Cintioli',
     url: SITE_URL,
-    // Person.image points at the generated EN OG card — same visual as the
-    // share preview, no separate static asset required.
-    image: `${SITE_URL}/opengraph-image`,
-    jobTitle: 'LatAm Community Lead',
+    image: `${SITE_URL}/assets/img/stefano-cintioli.jpg`,
     worksFor: {
       '@type': 'Organization',
       name: 'BNB Chain',
@@ -161,11 +158,7 @@ export default async function LocaleLayout({
       'RWA',
       'Developer Relations',
     ],
-    sameAs: [
-      'https://x.com/s_cintioli_',
-      'https://www.linkedin.com/in/stefanocintioli/',
-      'https://t.me/StefanoCintioli',
-    ],
+    sameAs: content.contact.items.filter(item => item.kind !== 'email').map(item => item.href),
   };
 
   // schema.org WebSite — names the site, declares its language for THIS
