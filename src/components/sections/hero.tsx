@@ -13,10 +13,10 @@ export function Hero({ content }: { content: SiteContent }) {
           <div className="hero-portrait">
             <Image
               id="hero-portrait-image"
-              src="/assets/img/hero-peru.webp"
+              src="/assets/img/stefano-cintioli.jpg"
               alt={content.hero.photoAlt}
-              width={500}
-              height={500}
+              width={400}
+              height={400}
               priority
               fetchPriority="high"
               sizes="(min-width: 768px) 200px, 160px"
@@ -26,7 +26,9 @@ export function Hero({ content }: { content: SiteContent }) {
         </div>
         <h1 id="hero-heading" className="hero-name hero-text-reveal">Stefano Cintioli</h1>
         <p className="hero-role hero-text-reveal">{content.hero.status}</p>
-        <div className="hero-action"><RequestCall copy={content.requestForm} /></div>
+        <div className="hero-action">
+          <RequestCall copy={content.requestForm} />
+        </div>
         <SocialLinks items={content.contact.items} className="hero-socials" />
       </div>
     </section>

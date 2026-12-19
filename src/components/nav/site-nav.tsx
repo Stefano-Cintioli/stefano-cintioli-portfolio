@@ -6,15 +6,16 @@ import { useScrollSpy } from '@/hooks/use-scroll-spy';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LocaleSwitcher } from '@/components/nav/locale-switcher';
 import { MobileMenu } from '@/components/nav/mobile-menu';
-import type { SiteContent, Locale } from '@/content';
+import { navigationSections, type NavigationContent } from '@/components/nav/sections';
+import type { Locale } from '@/content';
 
-const NAV_IDS = ['builder-sessions', 'online-events', 'offline-events', 'contact'];
+const NAV_IDS = navigationSections.map(([, id]) => id);
 
 export function SiteNav({
   content,
   locale,
 }: {
-  content: Pick<SiteContent, 'nav' | 'ui'>;
+  content: NavigationContent;
   locale: Locale;
 }) {
   const activeId = useScrollSpy(NAV_IDS);
@@ -26,13 +27,6 @@ export function SiteNav({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const items = [
-    { href: '#builder-sessions', label: content.nav.work, id: 'builder-sessions' },
-    { href: '#online-events', label: content.nav.online, id: 'online-events' },
-    { href: '#offline-events', label: content.nav.offline, id: 'offline-events' },
-    { href: '#contact', label: content.nav.contact, id: 'contact' },
-  ];
 
   return (
     <header
@@ -61,12 +55,12 @@ export function SiteNav({
         </a>
 
         <nav aria-label={content.ui.navigation} className="hidden lg:flex items-center gap-7">
-          {items.map((item) => {
-            const isActive = item.id === activeId;
+          {navigationSections.map(([label, id]) => {
+            const isActive = id === activeId;
             return (
               <a
-                key={item.id}
-                href={item.href}
+                key={id}
+                href={`#${id}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
                   'relative py-1 text-sm transition-colors',
@@ -77,7 +71,7 @@ export function SiteNav({
                     : 'text-foreground/65 hover:text-foreground after:scale-x-0',
                 )}
               >
-                {item.label}
+                {content.nav[label]}
               </a>
             );
           })}

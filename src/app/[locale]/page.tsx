@@ -14,15 +14,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
-  const content = getContent(locale as Locale);
+  const language = locale as Locale;
+  const content = getContent(language);
   return <>
-    <SiteNav content={{ nav: content.nav, ui: content.ui }} locale={locale as Locale} />
+    <SiteNav content={{ nav: content.nav, ui: content.ui }} locale={language} />
     <main id="main">
       <Hero content={content} />
-      <BuilderSessions content={{ builderSessions: content.builderSessions }} />
-      <Events id="online-events" collection={content.online} ui={content.ui} locale={locale as Locale} />
-      <CommunityGrowth content={{ reach: content.reach }} locale={locale as Locale} />
-      <Events id="offline-events" collection={content.offline} ui={content.ui} locale={locale as Locale} />
+      <BuilderSessions copy={content.guilds} />
+      <CommunityGrowth copy={content.reach} locale={language} />
+      <Events copy={content.events} ui={content.ui} locale={language} />
       <Contact content={content} />
     </main>
     <SiteFooter content={content} />

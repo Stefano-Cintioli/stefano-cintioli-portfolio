@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Menu } from 'lucide-react';
-import type { SiteContent } from '@/content';
+import type { NavigationContent } from '@/components/nav/sections';
 
 // The modal, focus trap, and Radix runtime are only needed after a tap.
 const MobileMenuPanel = dynamic(() => import('./mobile-menu-panel'), { ssr: false });
@@ -12,7 +12,7 @@ export function MobileMenu({
   content,
   activeId,
 }: {
-  content: Pick<SiteContent, 'nav' | 'ui'>;
+  content: NavigationContent;
   activeId: string | null;
 }) {
   const [open, setOpen] = useState(false);

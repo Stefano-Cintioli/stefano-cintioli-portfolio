@@ -2,9 +2,8 @@
 
 import { useEffect } from 'react';
 
-type Kind = 'sessions' | 'growth' | 'events';
+type Kind = 'growth' | 'events';
 const loaders = {
-  sessions: () => import('./section-enhancers/sessions'),
   growth: () => import('./section-enhancers/growth'),
   events: () => import('./section-enhancers/events'),
 };

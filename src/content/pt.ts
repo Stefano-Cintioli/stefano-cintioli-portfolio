@@ -1,4 +1,3 @@
-// Copy approved by Stefano. Evidence and dates are documented in docs/portfolio-refresh-evidence.md.
 import type { SiteContent } from './schema';
 
 export const pt: SiteContent = {
@@ -16,9 +15,9 @@ export const pt: SiteContent = {
     ]
   },
   "nav": {
-    "work": "Trabalho",
-    "online": "Online",
-    "offline": "Presenciais",
+    "work": "Guilds",
+    "reach": "Crescimento",
+    "events": "Eventos",
     "contact": "Contato"
   },
   "hero": {
@@ -35,178 +34,54 @@ export const pt: SiteContent = {
       "label": "Solicitar uma conversa",
       "href": "#contact"
     },
-    "photoCaption": "No palco do Binance Day Perú, Lima, maio de 2026",
-    "photoAlt": "Stefano Cintioli falando no palco do Binance Day Perú em Lima"
+    "photoAlt": "Stefano Cintioli no hackathon da BNB em Bangkok"
   },
-  "builderSessions": {
-    "heading": "Da curiosidade a um agente funcionando.",
-    "body": "Coordeno as BNB Builder Sessions, definindo o formato e trabalhando com embaixadores e parceiros locais para que cada encontro mantenha nossa identidade, a qualidade e o foco na prática.",
-    "results": "Já realizamos encontros na Argentina, no Brasil, na Bolívia e no Peru, com mais de 200 builders participantes. Mais da metade saiu das sessões com seu próprio agente funcionando.",
-    "goal": "O objetivo é simples: continuar compartilhando conhecimento e ser um ponto de contato para quem quer construir o futuro do dinheiro com a gente.",
-    "coverageLabel": "Já passamos por",
-    "countries": [
-      "Argentina",
-      "Brasil",
-      "Bolívia",
-      "Peru"
-    ],
-    "upcomingLabel": "Próximos destinos",
-    "upcoming": "Uruguai, Chile, México, Venezuela e Equador, além de novos encontros nos países onde já começamos.",
-    "metrics": [
-      {
-        "value": "200+",
-        "label": "builders participantes"
-      },
-      {
-        "value": ">50%",
-        "label": "saíram com um agente funcionando"
-      },
-      {
-        "value": "4",
-        "label": "países com encontros realizados"
-      }
-    ],
-    "reviewed": "Resultados do programa informados por Stefano, setembro de 2026.",
-    "exploreLabel": "Explore as sessões",
-    "countryDetails": [
-      {
-        "name": "Argentina",
-        "links": [
-          {
-            "title": "Mar del Plata",
-            "label": "Ver resumo",
-            "url": "https://x.com/BNBChainLatAm/status/2102437887153184938"
-          },
-          {
-            "title": "Córdoba",
-            "label": "Ver resumo",
-            "url": "https://x.com/BNBChainLatAm/status/2084281643955622315"
-          },
-          {
-            "title": "Buenos Aires",
-            "label": "Ver resumo",
-            "url": "https://x.com/BNBChainLatAm/status/2075201738819149913"
-          }
-        ]
-      },
-      {
-        "name": "Brasil",
-        "links": [
-          {
-            "title": "Brasil",
-            "label": "Ver resumo",
-            "url": "https://x.com/BNBChainLatAm/status/2071924822347579707"
-          }
-        ]
-      },
-      {
-        "name": "Bolívia",
-        "links": [
-          {
-            "title": "Cochabamba",
-            "label": "Anúncio da sessão",
-            "url": "https://x.com/BNBChainLatAm/status/2088703570119921731"
-          }
-        ]
-      },
-      {
-        "name": "Peru",
-        "links": [
-          {
-            "title": "Lima",
-            "label": "Ver resumo",
-            "url": "https://x.com/BNBChainLatAm/status/2084275233142263849"
-          }
-        ]
-      }
-    ]
+  "guilds": {
+    "intro": "Estou assumindo a liderança do programa global de embaixadores da BNB Chain.",
+    "role": "Junto com os embaixadores de cada comunidade, preparo workshops práticos, organizo hackathons e conecto builders a parceiros que podem ajudar a lançar seus projetos.",
+    "photoAlt": "Stefano e quatro embaixadores da BNB Chain gravando um quiz em Bangkok",
+    "caption": "Com os embaixadores no hackathon da BNB em Bangkok",
+    "workshops": "workshops",
+    "attendance": "participantes",
+    "participants": "fizeram a parte prática",
+    "scope": "Os dados de presença e participação cobrem 14 dos 17 workshops de 2026. Quem participou de mais de um pode aparecer mais de uma vez.",
+    "example": "Em Mar del Plata, 46 pessoas participaram do workshop que organizamos com a Mardeldev. Doze builders colocaram seus agentes no ar e todos os 12 se inscreveram no BNB Hack.",
+    "recap": "Ver o resumo",
+    "goalLabel": "Minha meta para 2027",
+    "goal": "Ajudar pelo menos três projetos que nasceram nas Builder Sessions a entrar no ar na BNB Chain e conquistar seus primeiros usuários."
   },
-  "online": {
-    "heading": "Eventos online",
-    "intro": "Conversas com quem está construindo o que vem por aí.",
-    "description": "Encontros ao vivo sobre stablecoins, pagamentos, ativos tokenizados, IA e as equipes que estão construindo no ecossistema.",
-    "action": "Assistir à gravação",
-    "items": [
-      {
-        "id": "qIJJXYBL4dg",
-        "videoId": "qIJJXYBL4dg",
-        "title": "Stablecoins y pagos en LatAm",
-        "date": "2026-09-10",
-        "language": "ES",
-        "description": "Stablecoins e pagamentos na América Latina.",
-        "url": "https://www.youtube.com/watch?v=qIJJXYBL4dg"
-      },
-      {
-        "id": "t7gBGaYl4NI",
-        "videoId": "t7gBGaYl4NI",
-        "title": "Brasil On-Chain",
-        "date": "2026-08-27",
-        "language": "PT",
-        "description": "Uma conversa com o ecossistema onchain do Brasil.",
-        "url": "https://www.youtube.com/watch?v=t7gBGaYl4NI"
-      },
-      {
-        "id": "dlj58dbLG0U",
-        "videoId": "dlj58dbLG0U",
-        "title": "Activos del Mundo Real (RWA) en BNB Chain",
-        "date": "2026-08-06",
-        "language": "ES",
-        "description": "Ativos do mundo real na BNB Chain.",
-        "url": "https://www.youtube.com/watch?v=dlj58dbLG0U"
-      },
-      {
-        "id": "H-mHxgbiHsQ",
-        "videoId": "H-mHxgbiHsQ",
-        "title": "NeoBanks vs Bancos",
-        "date": "2026-07-09",
-        "language": "ES",
-        "description": "Neobancos e as mudanças na experiência bancária.",
-        "url": "https://www.youtube.com/watch?v=H-mHxgbiHsQ"
-      },
-      {
-        "id": "hRxjR9MihAk",
-        "videoId": "hRxjR9MihAk",
-        "title": "Autocustodia, Hardware Wallets y Scams",
-        "date": "2026-06-04",
-        "language": "ES",
-        "description": "Autocustódia, hardware wallets e golpes com a Tangem.",
-        "url": "https://www.youtube.com/watch?v=hRxjR9MihAk"
-      },
-      {
-        "id": "zt5cvUjv-DM",
-        "videoId": "zt5cvUjv-DM",
-        "title": "Agentes de IA sobre opBNB para Fintechs",
-        "date": "2026-05-13",
-        "language": "ES",
-        "description": "Agentes de IA na opBNB para fintechs.",
-        "url": "https://www.youtube.com/watch?v=zt5cvUjv-DM"
-      },
-      {
-        "id": "fs-WYVLYFv8",
-        "videoId": "fs-WYVLYFv8",
-        "title": "AI LatAm Demo Day",
-        "date": "2026-05-06",
-        "language": "ES",
-        "description": "Projetos de IA do ecossistema da América Latina.",
-        "url": "https://www.youtube.com/watch?v=fs-WYVLYFv8"
-      }
-    ]
+  "reach": {
+    "heading": "Crescimento nas redes em 2026",
+    "period": "De 1º de janeiro a 19 de dezembro de 2026",
+    "accounts": "Escolha uma conta",
+    "personalX": "Meu perfil no X",
+    "linkedin": "Meu LinkedIn",
+    "bnbX": "BNB Chain LatAm no X",
+    "impressions": "Impressões",
+    "engagements": "Engajamentos",
+    "interactions": "Interações",
+    "net": "Crescimento líquido de seguidores",
+    "gross": "Novos seguidores antes de descontar as perdas",
+    "chart": "Crescimento acumulado por mês"
   },
-  "offline": {
-    "heading": "Eventos presenciais",
-    "intro": "Da mensagem à conversa cara a cara.",
-    "description": "Builder Sessions, conferências e encontros com as comunidades e equipes que fazem o ecossistema crescer.",
-    "action": "Ver resumo",
-    "items": [
+  "events": {
+    "heading": "Eventos e entrevistas",
+    "interview": "Ajudei a organizar o hackathon da BNB em Bangkok e a Demo Night durante a Blockchain Week. Entre uma demo e outra, perguntei aos builders o que tinham criado e por quê.",
+    "part": "Entrevistas com builders, parte",
+    "inPerson": "Presenciais",
+    "online": "Conversas online",
+    "filter": "Formato do evento",
+    "recap": "Ver o resumo de Bangkok",
+    "bangkokAlt": "Stefano recebendo um builder na entrada do hackathon em Bangkok",
+    "conferences": [
       {
-        "id": "mar-del-plata",
-        "title": "BNB Builder Sessions / Mar del Plata",
-        "date": "2026-09-22",
-        "description": "46 participantes, 12 agentes implantados e 12 builders inscritos no BNB Hack. Com a Mardeldev.",
-        "url": "https://x.com/BNBChainLatAm/status/2102437887153184938",
-        "photo": "/assets/img/events/mar-del-plata.webp",
-        "alt": "Builders participando da BNB Builder Session em Mar del Plata",
-        "photoPosition": "50% 40%"
+        "id": "ubc-austin",
+        "title": "University Blockchain Conference",
+        "date": "2026-11",
+        "description": "Em Austin, conversei com estudantes e clubes universitários de blockchain sobre como levar a BNB Chain às universidades.",
+        "url": "https://x.com/s_cintioli_/status/2124313491175547195",
+        "photo": "/assets/img/events/ubc-austin.webp",
+        "alt": "Stefano conversando com um participante da UBC em Austin"
       },
       {
         "id": "latam-conference",
@@ -229,47 +104,6 @@ export const pt: SiteContent = {
         "photoPosition": "50% 40%"
       },
       {
-        "id": "lima",
-        "title": "BNB Builder Sessions / Lima",
-        "date": "2026-08-03",
-        "description": "41 participantes, 8 projetos e 5 implantações onchain durante a sessão.",
-        "url": "https://x.com/BNBChainLatAm/status/2084275233142263849",
-        "photo": "/assets/img/events/lima.webp",
-        "alt": "Foto em grupo da BNB Builder Session em Lima",
-        "photoPosition": "50% 40%",
-        "photoFit": "contain"
-      },
-      {
-        "id": "cordoba",
-        "title": "BNB Builder Sessions / Córdoba",
-        "date": "2026-08-03",
-        "description": "21 builders em uma sessão prática com vagas esgotadas.",
-        "url": "https://x.com/BNBChainLatAm/status/2084281643955622315",
-        "photo": "/assets/img/events/cordoba.webp",
-        "alt": "Foto em grupo da BNB Builder Session em Córdoba",
-        "photoPosition": "50% 40%"
-      },
-      {
-        "id": "buenos-aires",
-        "title": "BNB Builder Sessions / Buenos Aires",
-        "date": "2026-07-09",
-        "description": "Mais de 20 builders e 5 agentes de IA implantados onchain.",
-        "url": "https://x.com/BNBChainLatAm/status/2075201738819149913",
-        "photo": "/assets/img/events/buenos-aires.webp",
-        "alt": "Foto em grupo da BNB Builder Session em Buenos Aires",
-        "photoPosition": "50% 40%"
-      },
-      {
-        "id": "brasil",
-        "title": "BNB Builder Sessions / Brasil",
-        "date": "2026-06-30",
-        "description": "Uma sessão prática com a comunidade de desenvolvedores do Brasil.",
-        "url": "https://x.com/BNBChainLatAm/status/2071924822347579707",
-        "photo": "/assets/img/events/brasil.webp",
-        "alt": "Builders trabalhando com notebooks durante a BNB Builder Session no Brasil",
-        "photoPosition": "50% 40%"
-      },
-      {
         "id": "binance-day-peru",
         "title": "Binance Day Perú",
         "date": "2026-05",
@@ -278,18 +112,45 @@ export const pt: SiteContent = {
         "photo": "/assets/img/binance-day-peru.webp",
         "alt": "Stefano Cintioli falando no palco do Binance Day Perú em Lima"
       }
+    ],
+    "recordings": [
+      {
+        "id": "qIJJXYBL4dg",
+        "videoId": "qIJJXYBL4dg",
+        "title": "Stablecoins y pagos en LatAm",
+        "date": "2026-09-10",
+        "language": "ES",
+        "description": "Stablecoins e pagamentos na América Latina.",
+        "url": "https://www.youtube.com/watch?v=qIJJXYBL4dg"
+      },
+      {
+        "id": "t7gBGaYl4NI",
+        "videoId": "t7gBGaYl4NI",
+        "title": "Brasil Onchain",
+        "date": "2026-08-27",
+        "language": "PT",
+        "description": "Uma conversa com o ecossistema onchain do Brasil.",
+        "url": "https://www.youtube.com/watch?v=t7gBGaYl4NI"
+      },
+      {
+        "id": "dlj58dbLG0U",
+        "videoId": "dlj58dbLG0U",
+        "title": "Activos del Mundo Real (RWA) en BNB Chain",
+        "date": "2026-08-06",
+        "language": "ES",
+        "description": "Ativos do mundo real na BNB Chain.",
+        "url": "https://www.youtube.com/watch?v=dlj58dbLG0U"
+      },
+      {
+        "id": "H-mHxgbiHsQ",
+        "videoId": "H-mHxgbiHsQ",
+        "title": "NeoBanks vs Bancos",
+        "date": "2026-07-09",
+        "language": "ES",
+        "description": "Neobancos e as mudanças na experiência bancária.",
+        "url": "https://www.youtube.com/watch?v=H-mHxgbiHsQ"
+      }
     ]
-  },
-  "reach": {
-    "heading": "A comunidade em números",
-    "period": "23 set 2025 – 22 set 2026",
-    "impressions": "impressões",
-    "engagements": "engajamentos",
-    "source": "Estatísticas da conta @BNBChainLatAm",
-    "growth": "Seguidores líquidos conquistados",
-    "growthNote": "Novos seguidores acumulados menos quem deixou de seguir no período. É o crescimento, não o total de seguidores da conta.",
-    "explore": "Explore o crescimento por data",
-    "total": "Total do período"
   },
   "contact": {
     "heading": "O que você está construindo?",
@@ -315,6 +176,11 @@ export const pt: SiteContent = {
         "href": "https://linkedin.com/in/stefanocintioli"
       },
       {
+        "kind": "instagram",
+        "label": "Instagram",
+        "href": "https://www.instagram.com/stefano_cintioli_/"
+      },
+      {
         "kind": "telegram",
         "label": "Telegram",
         "href": "https://t.me/StefanoCintioli"
@@ -330,19 +196,19 @@ export const pt: SiteContent = {
     "title": "Solicitar uma conversa",
     "intro": "Me conte um pouco sobre você e o que tem em mente. Vou analisar seu pedido antes de marcarmos uma conversa.",
     "name": "Seu nome",
-    "email": "Seu e-mail",
+    "email": "Seu email",
     "company": "Empresa ou projeto",
     "link": "Site, LinkedIn ou link do seu projeto",
     "message": "Sobre o que você gostaria de conversar?",
     "hint": "Conte brevemente o que está construindo e como eu poderia ajudar.",
     "submit": "Enviar pedido",
     "sending": "Enviando…",
-    "success": "Recebi seu pedido. Se fizer sentido conversarmos, envio meu calendário por e-mail.",
-    "error": "Não foi possível confirmar o envio. Suas respostas continuam aqui. Tente novamente ou me envie um e-mail.",
+    "success": "Recebi seu pedido. Se fizer sentido conversarmos, te envio o link da minha agenda por email.",
+    "error": "Não consegui confirmar o envio. Suas respostas continuam aqui. Tente de novo ou me mande um email.",
     "privacy": "Seus dados são enviados pelo FormSubmit para que eu possa analisar seu pedido e responder.",
     "close": "Fechar formulário",
     "done": "Pronto"
-},
+  },
   "footer": {
     "copyright": "© 2026 Stefano Cintioli"
   },
@@ -359,6 +225,6 @@ export const pt: SiteContent = {
     "language": "Mudar idioma",
     "theme": "Escolher tema",
     "light": "Claro",
-    "dark": "Escuro",
+    "dark": "Escuro"
   }
 };

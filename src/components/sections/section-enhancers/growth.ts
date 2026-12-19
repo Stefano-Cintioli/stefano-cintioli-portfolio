@@ -1,44 +1,47 @@
-import { communityGrowth } from '@/content/community-growth';
-import { PAD, W, x, y } from '../growth-geometry';
+import { W, H } from '../growth-geometry';
+
+type Point = { text: string; x: number; y: number };
 
 export function enhance(section: HTMLElement) {
-  const input = section.querySelector<HTMLInputElement>('[data-growth-input]');
-  const date = section.querySelector<HTMLTimeElement>('[data-growth-date]');
-  const output = section.querySelector<HTMLOutputElement>('[data-growth-output]');
-  const guide = section.querySelector<SVGLineElement>('[data-growth-guide]');
-  const point = section.querySelector<SVGCircleElement>('[data-growth-point]');
-  const chart = section.querySelector<SVGSVGElement>('[data-growth-chart]');
-  if (!input || !date || !output || !guide || !point || !chart) return () => {};
-  const locale = section.dataset.locale;
-  const number = new Intl.NumberFormat(locale);
-  const formatter = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-  const update = (index: number) => {
-    const selected = Math.max(0, Math.min(communityGrowth.length - 1, index));
-    const [day, net] = communityGrowth[selected];
-    const dateText = formatter.format(new Date(`${day}T12:00:00Z`));
-    const value = `${net >= 0 ? '+' : ''}${number.format(net)}`;
-    input.value = String(selected);
-    input.setAttribute('aria-valuetext', `${dateText}, ${value} ${section.dataset.growthLabel}`);
-    date.dateTime = day;
-    date.textContent = dateText;
-    output.textContent = value;
-    guide.setAttribute('x1', String(x(selected)));
-    guide.setAttribute('x2', String(x(selected)));
-    point.setAttribute('cx', String(x(selected)));
-    point.setAttribute('cy', String(y(net)));
-  };
-  const change = () => update(Number(input.value));
-  const pointer = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return;
-    const box = chart.getBoundingClientRect();
-    const fraction = ((event.clientX - box.left) / box.width * W - PAD) / (W - PAD * 2);
-    update(Math.round(fraction * (communityGrowth.length - 1)));
-  };
-  input.addEventListener('input', change);
-  chart.addEventListener('pointermove', pointer);
-  update(Number(input.value));
-  return () => {
-    input.removeEventListener('input', change);
-    chart.removeEventListener('pointermove', pointer);
-  };
+  const controls = section.querySelectorAll<HTMLButtonElement>('[data-account]');
+  const panels = section.querySelectorAll<HTMLElement>('[data-growth-panel]');
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  for (const button of controls) {
+    button.addEventListener('click', () => {
+      for (const item of controls) item.setAttribute('aria-pressed', String(item === button));
+      for (const panel of panels) panel.hidden = panel.id !== button.getAttribute('aria-controls');
+    }, { signal });
+  }
+
+  for (const panel of panels) {
+    const plot = panel.querySelector<HTMLElement>('[data-plot]');
+    const input = panel.querySelector<HTMLInputElement>('[data-growth-input]');
+    const output = panel.querySelector<HTMLOutputElement>('[data-readout]');
+    const guide = panel.querySelector<SVGLineElement>('[data-guide]');
+    const marker = panel.querySelector<HTMLElement>('[data-marker]');
+    if (plot?.dataset.points === undefined || !input || !output || !guide || !marker) continue;
+    const points: Point[] = JSON.parse(plot.dataset.points);
+    const show = (index: number) => {
+      const point = points[index];
+      input.value = String(index);
+      input.setAttribute('aria-valuetext', point.text);
+      output.value = point.text;
+      guide.setAttribute('x1', String(point.x));
+      guide.setAttribute('x2', String(point.x));
+      guide.setAttribute('y1', String(point.y));
+      marker.style.left = `${point.x / W * 100}%`;
+      marker.style.top = `${point.y / H * 100}%`;
+    };
+    input.addEventListener('input', () => show(input.valueAsNumber), { signal });
+    input.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const box = plot.getBoundingClientRect();
+      const fraction = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      show(Math.round(fraction * (points.length - 1)));
+    }, { signal });
+    show(input.valueAsNumber);
+  }
+  return () => controller.abort();
 }

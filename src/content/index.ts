@@ -9,7 +9,7 @@ import { es } from './es';
 import { pt } from './pt';
 import type { Locale, SiteContent } from './schema';
 
-export type { Locale, SiteContent, EventItem, EventCollection, ContactItem } from './schema';
+export type { Locale, SiteContent, EventItem, ContactItem } from './schema';
 
 import { defaultLocale } from '@/i18n/locales';
 export { locales, defaultLocale, localeLabels } from '@/i18n/locales';
