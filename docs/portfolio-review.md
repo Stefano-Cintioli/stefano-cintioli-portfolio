@@ -46,7 +46,7 @@ bun audit --json
 
 ## Editorial checks for the Guilds preview
 
-The December 2026 review records 17 workshops. Only 14 reported participation, totaling 375 attendances and 266 hands-on participations. Repeat visits can count more than once. The 2027 launch target is aspirational. The 12 builders in the [Mar del Plata recap](https://x.com/BNBChainLatAm/status/2102437887153184938) are a local example.
+The December 2026 review records 17 workshops. Only 14 reported participation, totaling 375 attendances and 266 hands-on participations. Repeat visits can count more than once. Keep the 2027 goals together, covering access to BNB Chain education and opportunities worldwide and helping at least three workshop projects launch. Both goals are aspirational.
 
 The [audience series](../src/content/year-in-review.ts) cover January 1 to December 19, 2026 inclusive. The last day may be partial. The Spanish X export is personal, the English X export is BNB Chain LatAm. Use net gains for X and gross new followers for LinkedIn. Avoid adding the audiences together.
 

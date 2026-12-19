@@ -259,9 +259,8 @@
   .workshop-results dt { font-size: 1rem; color: hsl(var(--fg-dim)); line-height: 1.35; margin-top: .625rem; text-wrap: balance; }
   .workshop-results dd { order: -1; font-size: clamp(3.75rem, 6vw, 5.75rem); letter-spacing: -.07em; line-height: .98; font-weight: 550; }
   .metric-scope { margin-top: 1.5rem; font-size: .875rem; color: hsl(var(--fg-dim)); text-wrap: pretty; }
-  .workshop-stories { margin-top: 1.75rem; padding: 2.25rem 0 clamp(2.5rem, 4vw, 4rem); display: grid; grid-template-columns: 1fr 1fr; gap: 7%; border-top: 1px solid hsl(var(--foreground) / .14); }
-  .workshop-stories h3 { margin-bottom: .65rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -.04em; }
-  .workshop-stories > :last-child { padding-left: 1.5rem; border-left: 3px solid hsl(var(--primary)); align-self: start; }
+  .guilds-goals { margin-top: 1.75rem; padding: 2.25rem 0 clamp(2.75rem, 4.5vw, 4.5rem); display: grid; grid-template-columns: 1fr 2.1fr; align-items: start; border-top: 1px solid hsl(var(--foreground) / .14); }
+  .guilds-goals h3 { padding: .1rem 1rem .1rem 1.125rem; border-left: 3px solid hsl(var(--primary)); font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; text-wrap: balance; }
   .audience { padding-block: clamp(2.75rem, 5vw, 5rem); background: #121821; color: #f7f8fa; --plot-color: #ffca2d; --plot-muted: #bdc5cf; }
   .growth-header, .rail-heading, .chart-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; }
   .growth-header p { color: var(--plot-muted); font-size: .925rem; }
@@ -309,14 +308,14 @@
   .play-icon { position: absolute; bottom: .8rem; left: .8rem; display: grid; place-items: center; width: 36px; height: 36px; background: #fff; color: #121821; border-radius: 50%; }
   .growth-panel[hidden], .event-rail[hidden] { display: none; }
   @media (max-width: 767px) {
-    .guilds-layout, .bangkok, .workshop-stories, .growth-panel { grid-template-columns: 1fr; gap: 1.625rem; }
+    .guilds-layout, .bangkok, .growth-panel { grid-template-columns: 1fr; gap: 1.625rem; }
     .guilds-lead { margin-block: 1rem .75rem; }
     .workshop-results dl > div { padding: 0 .5rem 0 1rem; }
     .workshop-results dd { font-size: clamp(2.5rem, 11.5vw, 3.75rem); }
     .workshop-results dt { font-size: .8125rem; }
     .metric-scope { font-size: .8125rem; }
-    .workshop-stories { padding-top: 1.6rem; gap: 1.25rem; }
-    .workshop-stories > :last-child { padding-left: 1rem; }
+    .guilds-goals { padding-top: 1.6rem; grid-template-columns: 1fr; gap: .9rem; }
+    .guilds-goals h3 { padding-left: .85rem; }
     .audience-figures { row-gap: 1.25rem; }
     .growth-panel { margin-top: 1.65rem; gap: 2rem; }
     .choice-row button, .rail-heading .choice-row button { font-size: .875rem; }

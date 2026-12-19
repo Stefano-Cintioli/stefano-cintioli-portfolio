@@ -181,6 +181,12 @@ async function checkEvents(page) {
 }
 
 async function checkGuilds(page) {
+  const goals = page.locator('#guilds .guilds-goals');
+  await goals.waitFor();
+  assert.match(await goals.locator('h3').innerText(), /2027/);
+  assert.match(await goals.innerText(), /around the world|todo el mundo|mundo todo/i);
+  assert.match(await goals.innerText(), /at least three|al menos tres|pelo menos três/i);
+  assert.doesNotMatch(await page.locator('#guilds').innerText(), /Mar del Plata|Mardeldev/);
   const stats = await page.locator('#guilds .workshop-results dd').allTextContents();
   assert.deepEqual(stats.map(Number), [17, 375, 266]);
   assert.match(await page.locator('#guilds .metric-scope').innerText(), /\b14\b/);
@@ -193,6 +199,28 @@ async function checkGuilds(page) {
   }
   await checkGrowth(page);
   await checkEvents(page);
+}
+
+async function checkHeader(page, lang) {
+  const header = page.locator('header');
+  const language = header.locator('details:has(a span[lang]) summary');
+  const theme = header.locator('details:has(button[aria-pressed]) summary');
+  const open = header.locator('details[open]');
+  assert.equal(await language.innerText(), lang.toUpperCase());
+  assert.equal(await language.locator('svg').count(), 0);
+  const size = await language.boundingBox();
+  assert.ok(size.width >= 44 && size.height >= 44);
+  const nav = await header.locator('nav').boundingBox();
+  if (nav) assert.ok(Math.abs(nav.x + nav.width / 2 - page.viewportSize().width / 2) < 1);
+  await language.click();
+  await header.locator('details[open] a[aria-current="true"]').waitFor();
+  await theme.click();
+  assert.equal(await open.count(), 1);
+  await page.keyboard.press('Escape');
+  assert.equal(await open.count(), 0);
+  await language.click();
+  await page.locator('h1').click();
+  assert.equal(await open.count(), 0);
 }
 
 async function checkPage(browser, lang, width) {
@@ -223,6 +251,7 @@ async function checkPage(browser, lang, width) {
     const copy = copyReview();
     await copy.capture(page);
     const guilds = await page.locator('#guilds').count();
+    if (guilds) await checkHeader(page, lang);
     await checkNavigation(page, guilds);
     await checkForms(page, attempts, copy);
     const report = copy.report();

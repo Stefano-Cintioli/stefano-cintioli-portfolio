@@ -45,10 +45,8 @@ export const pt: SiteContent = {
     "attendance": "participantes",
     "participants": "fizeram a parte prática",
     "scope": "Os dados de presença e participação cobrem 14 dos 17 workshops de 2026. Quem participou de mais de um pode aparecer mais de uma vez.",
-    "example": "Em Mar del Plata, 46 pessoas participaram do workshop que organizamos com a Mardeldev. Doze builders colocaram seus agentes no ar e todos os 12 se inscreveram no BNB Hack.",
-    "recap": "Ver o resumo",
-    "goalLabel": "Minha meta para 2027",
-    "goal": "Ajudar pelo menos três projetos que nasceram nas Builder Sessions a entrar no ar na BNB Chain e conquistar seus primeiros usuários."
+    "goalLabel": "Minhas metas para 2027",
+    "goal": "Quero que mais gente no mundo todo aprenda a desenvolver na BNB Chain e encontre oportunidades de participar de projetos reais. Também quero ajudar pelo menos três projetos das Builder Sessions a entrar no ar na BNB Chain e conquistar seus primeiros usuários."
   },
   "reach": {
     "heading": "Crescimento nas redes em 2026",

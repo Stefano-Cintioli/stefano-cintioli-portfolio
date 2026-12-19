@@ -39,8 +39,6 @@ export interface SiteContent {
     attendance: string;
     participants: string;
     scope: string;
-    example: string;
-    recap: string;
     goalLabel: string;
     goal: string;
   };

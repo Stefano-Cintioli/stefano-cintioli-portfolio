@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import type { SiteContent } from '@/content';
 
 export function BuilderSessions({ copy }: { copy: SiteContent['guilds'] }) {
@@ -34,18 +33,9 @@ export function BuilderSessions({ copy }: { copy: SiteContent['guilds'] }) {
         </dl>
         <p className="metric-scope">{copy.scope}</p>
       </div>
-      <div className="workshop-stories">
-        <div>
-          <h3>BNB Builder Sessions</h3>
-          <p className="feature-text">{copy.example}</p>
-          <a href="https://x.com/BNBChainLatAm/status/2102437887153184938" className="story-link" target="_blank" rel="noopener noreferrer">
-            {copy.recap}<ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-        <div>
-          <h3>{copy.goalLabel}</h3>
-          <p className="feature-text">{copy.goal}</p>
-        </div>
+      <div className="guilds-goals">
+        <h3>{copy.goalLabel}</h3>
+        <p className="feature-text">{copy.goal}</p>
       </div>
     </section>
   );

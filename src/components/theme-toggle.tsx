@@ -13,14 +13,14 @@ export function ThemeToggle({ ui }: { ui: Pick<SiteContent['ui'], 'theme' | 'lig
     setMounted(true);
     if (theme === 'system') setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }, [theme, setTheme]);
-  return <details ref={details} className="relative" onKeyDown={event => {
+  return <details name="header-control" ref={details} className="relative group" onKeyDown={event => {
     if (event.key === 'Escape' && details.current) { details.current.open = false; details.current.querySelector('summary')?.focus(); }
   }}>
-    <summary aria-label={ui.theme} className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full text-foreground/80 hover:bg-bg-2 [&::-webkit-details-marker]:hidden">
+    <summary aria-label={ui.theme} title={ui.theme} className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-bg-2 group-open:bg-bg-2 [&::-webkit-details-marker]:hidden">
       <Sun className="h-[1.1rem] w-[1.1rem] dark:hidden" aria-hidden="true" />
       <Moon className="hidden h-[1.1rem] w-[1.1rem] dark:block" aria-hidden="true" />
     </summary>
-    <div className="absolute right-0 top-12 z-50 min-w-[150px] rounded-xl border border-hairline-2 bg-background p-1.5 shadow-lg">
+    <div className="absolute right-0 top-12 z-50 min-w-[160px] rounded-xl border border-hairline bg-background p-1.5 shadow-lg">
       {(['light', 'dark'] as const).map(value => <button key={value} type="button" aria-pressed={mounted && theme === value} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm hover:bg-bg-2" onClick={() => {
         setTheme(value);
         if (details.current) { details.current.open = false; details.current.querySelector('summary')?.focus(); }

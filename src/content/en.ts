@@ -45,10 +45,8 @@ export const en: SiteContent = {
     "attendance": "attendees",
     "participants": "joined the exercises",
     "scope": "Attendance and participation totals cover 14 of the 17 workshops in 2026 and may include repeat attendees.",
-    "example": "In Mar del Plata, 46 people joined our workshop with Mardeldev. Twelve builders deployed their own agents and all 12 entered BNB Hack.",
-    "recap": "Read the recap",
-    "goalLabel": "My goal for 2027",
-    "goal": "Help at least three projects from Builder Sessions launch on BNB Chain and reach their first users."
+    "goalLabel": "My goals for 2027",
+    "goal": "I want more people around the world to learn how to build on BNB Chain and find opportunities to work on real projects. I also want to help at least three projects from Builder Sessions launch on BNB Chain and reach their first users."
   },
   "reach": {
     "heading": "Audience growth in 2026",
