@@ -1,0 +1,57 @@
+{
+  "mobileMedians": {
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcpMs": 2215.011,
+    "tbtMs": 15,
+    "cls": 0
+  },
+  "mobileRuns": [
+    {
+      "url": "https://stefanocintioli.vercel.app/",
+      "fetchTime": "2026-12-19T22:29:38.548Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 2445.928,
+      "tbtMs": 22.5,
+      "cls": 0
+    },
+    {
+      "url": "https://stefanocintioli.vercel.app/",
+      "fetchTime": "2026-12-19T22:30:17.424Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 2215.011,
+      "tbtMs": 15,
+      "cls": 0
+    },
+    {
+      "url": "https://stefanocintioli.vercel.app/",
+      "fetchTime": "2026-12-19T22:30:38.739Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1544.033,
+      "tbtMs": 10.5,
+      "cls": 0
+    }
+  ]
+}
