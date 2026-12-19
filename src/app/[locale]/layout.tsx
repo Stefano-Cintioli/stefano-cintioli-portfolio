@@ -92,10 +92,10 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
-        { url: '/assets/favicon.svg', type: 'image/svg+xml' },
-        { url: '/assets/favicon.png', type: 'image/png', sizes: '32x32' },
+        { url: '/favicon.ico?v=portrait', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+        { url: '/assets/favicon.png?v=portrait', type: 'image/png', sizes: '96x96' },
       ],
-      apple: [{ url: '/assets/apple-touch-icon.png', sizes: '180x180' }],
+      apple: [{ url: '/assets/apple-touch-icon.png?v=portrait', sizes: '180x180' }],
     },
   };
 }

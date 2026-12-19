@@ -203,6 +203,20 @@ async function checkGuilds(page) {
 
 async function checkHeader(page, lang) {
   const header = page.locator('header');
+  const home = header.getByRole('link', { name: 'Stefano Cintioli', exact: true });
+  assert.equal(await home.getAttribute('href'), '#hero');
+  assert.equal(await home.innerText(), 'Stefano Cintioli');
+  const name = await home.boundingBox();
+  assert.ok(name.width >= 80 && name.height >= 44, 'Name must stay visible on small screens');
+  assert.equal(await home.locator('img, svg').count(), 0);
+  const icon = page.locator('link[rel="icon"][type="image/png"]');
+  const validIcon = await icon.evaluate(async link => {
+    const photo = new Image();
+    photo.src = link.href;
+    await photo.decode();
+    return link.sizes.contains(photo.naturalWidth + 'x' + photo.naturalHeight);
+  });
+  assert.ok(validIcon, 'The PNG favicon must match its declared size');
   const language = header.locator('details:has(a span[lang]) summary');
   const theme = header.locator('details:has(button[aria-pressed]) summary');
   const open = header.locator('details[open]');

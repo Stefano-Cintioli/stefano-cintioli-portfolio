@@ -56,12 +56,9 @@ export function SiteNav({
       <div className="container max-w-6xl h-full flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <a
           href="#hero"
-          className="inline-flex h-11 min-w-11 items-center gap-2.5 shrink-0 justify-self-start rounded-lg text-foreground transition-colors hover:text-gold-ink"
+          className="inline-flex h-11 shrink-0 items-center justify-self-start rounded-sm font-display text-[0.9375rem] font-semibold leading-none tracking-[-0.035em] text-foreground transition-colors hover:text-gold-ink sm:text-[1.0625rem]"
         >
-          <span aria-hidden="true" className="size-8 rounded-[9px] bg-[url('/assets/favicon.svg')] bg-cover dark:ring-1 dark:ring-hairline-2" />
-          <span className="font-display text-sm font-semibold sm:text-base tracking-[-0.035em] leading-none max-[349px]:sr-only">
-            Stefano Cintioli
-          </span>
+          Stefano Cintioli
         </a>
 
         <nav aria-label={content.ui.navigation} className="hidden lg:flex items-center gap-8">
